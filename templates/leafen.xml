@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Leafen</Name>
+  <Repository>leafenorg/leafen:latest</Repository>
+  <Registry>https://hub.docker.com/r/leafenorg/leafen</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/leafen-org/leafen/issues</Support>
+  <Project>https://github.com/leafen-org/leafen</Project>
+  <Overview>Leafen: Notion, rebuilt as open source.
+
+Pages and blocks, databases with views, relations, formulas and automations, comments and sharing, in one container with one data folder: no Postgres, Redis or other containers to set up. The app is the server, every feature is in every copy (AGPL-3.0, not open core), and the AI agents you already use (Claude Code, Codex and others) work in it over MCP.
+
+After installing, open the WebUI from a computer on your network and enter a name: you become the first administrator.</Overview>
+  <Category>Productivity: Tools:</Category>
+  <WebUI>http://[IP]:[PORT:8090]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/leafen-org/unraid-templates/main/templates/leafen.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/leafen-org/unraid-templates/main/icon.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <ReadMe>https://github.com/leafen-org/unraid-templates#readme</ReadMe>
+  <Requires>Keep Extra Parameters set to --user 99:100: Leafen then runs as nobody:users and can write its appdata folder. Without it the container stops at once with "permission denied". Keep port 8090 off the internet until you have created the first administrator.</Requires>
+  <ExtraSearchTerms>notes wiki docs knowledge-base database workspace notion self-hosted</ExtraSearchTerms>
+  <License>AGPL-3.0</License>
+  <Changes>### 2026-12-09
+Initial release.</Changes>
+  <Date>2026-12-09</Date>
+  <Config Name="WebUI" Target="8090" Default="8090" Mode="tcp" Description="Leafen's web page, its API and MCP endpoint." Type="Port" Display="always" Required="true" Mask="false">8090</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/leafen" Mode="rw" Description="Everything Leafen keeps: pages, files, accounts and settings." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/leafen</Config>
+  <Config Name="Backups" Target="/backups" Default="/mnt/user/appdata/leafen-backups" Mode="rw" Description="For Leafen's scheduled backups: in Settings, Server, Backups, choose a folder and give /backups. Point this at an array share to keep the copies off the drive the data is on. Leafen can also back up to WebDAV or S3-compatible storage." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/leafen-backups</Config>
+  <Config Name="Public URL" Target="LEAFEN_PUBLIC_URL" Default="" Mode="" Description="Optional. The https:// address a reverse proxy you run (SWAG, Nginx Proxy Manager and the like) serves Leafen at. Leave it empty to use Leafen on your network, or to choose Tailscale or another way later in Settings, Server, Access from outside." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+</Container>
