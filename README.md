@@ -13,10 +13,10 @@ in one container with one data folder.
      Leafen keeps is here.
    - **Backups** (optional): `/mnt/user/appdata/leafen-backups`, mounted at
      `/backups`.
-   - **Extra Parameters**: `--user 99:100`. Keep it: Leafen's image runs as
-     a non-root user (uid 65532), and with this it runs as `nobody:users`
-     instead, the owner Unraid gives appdata folders. Without it the
-     container stops at once with `permission denied`.
+   - **Extra Parameters**: `--user 99:100`. With it Leafen runs as
+     `nobody:users`, the owner Unraid gives appdata folders. Leafen 0.8.2
+     and later also start with this field empty: the container then runs
+     as the owner of the appdata folder.
 3. Press **Apply**.
 
 ## First run
